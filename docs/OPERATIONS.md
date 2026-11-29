@@ -2,6 +2,8 @@
 
 How to run the app, publish it, keep its database, and protect your progress.
 
+**Current deployment:** GitHub Pages, from the public repository `carywilliams/blank-file`, published by the workflow on every push to `main`. Address: https://carywilliams.github.io/blank-file/. No database is configured yet, so progress is saved per browser; use backup files (section 5) to move it between devices until section 3 is done.
+
 ## 1. Run it locally
 
 ```
