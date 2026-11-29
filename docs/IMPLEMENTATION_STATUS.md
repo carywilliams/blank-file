@@ -127,3 +127,32 @@ Run everything with `./tests/run_all.sh`.
 - Mastering a subject here earns no credit and meets no admission requirement.
 - Precalculus here is the algebra, functions, exponentials, logarithms and trigonometry that Calculus I leans on. It leaves out conic sections, vectors, complex numbers, matrices and most trigonometric identities, which an approved precalculus course will include.
 - Each competency has three to five independent variants. Reviews will start repeating problems within a few months.
+
+## Third build: standalone application (28 Nov 2026)
+
+**What changed**
+- The app no longer depends on Claude. It is a static site in `public/` with its own repository.
+- Courses are JSON files listed in a manifest and loaded at start-up.
+- Python runs from the site's own copy of Pyodide. SQL runs in DuckDB-Wasm.
+- New subject: SQL foundations (3 sections, 8 competencies, 41 items), graded on shown and hidden rows.
+- Supabase schema with row-level security: state, competencies, attempts, submissions, assessments, drafts. Sign-in, offline outbox, second-device pickup.
+- Backup file download and restore. A self-test on the Progress page.
+- Tutor moved to a server-side function that holds the model key.
+
+**Tested locally (no network)**
+
+| What | Result |
+|---|---|
+| Build: 470 items across 5 subjects; every code and SQL reference solution executed | no errors |
+| Engine rules 42, maths grader 36 | all pass |
+| Sign-in, wrong password, state and per-competency rows, attempts, submissions with submitted code, assessments, outbox while the database is down, second device, backup and restore, self-test, sign-out, tutor request, SQL screen and grading: 29 checks against an imitation of Supabase | all pass |
+| Degree dashboard, maths, quizzes, practice assessments: 28 checks | all pass |
+| Real Python runtime served as ordinary files: 201 code solutions graded | all correct |
+| Every subject start to finish on the real Python runtime, then the retention ladder | 115 sessions, 83 of 83 competencies, 395 of 395 graded items, 439 reviews, no page errors |
+
+**Not verified**
+- **DuckDB in a real browser.** The workspace has no network, so SQL tests ran against SQLite as a stand-in. The DuckDB loading code and the conversion of its results are untested until the site is opened in a browser with a connection. The self-test on the Progress page checks it in one press.
+- **A real Supabase project.** Sync was tested against a local imitation of Supabase's HTTP interface, written from its documented behaviour. The schema file has not been run on a real project.
+- **The tutor function.** Written, not deployed, not run.
+- **The live site.** Nothing has been deployed yet; see the deployment status at the top of `OPERATIONS.md` once it is.
+- Safari and Firefox.

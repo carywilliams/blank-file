@@ -34,7 +34,7 @@ Seen directly in your account.
 - Completion is not gated on score: a quiz at 20% was still ticked complete.
 - The percentage on a course card is an average score, not completion.
 - There is no dashboard, no review schedule and no record of how much help was used.
-- Your own record: both Python courses complete at an 86% average, and by your own account Python did not stick.
+- Your own record: both Python courses complete at an 86% average. You took them about five years ago and have not used Python since.
 
 ## 2. Mechanisms adapted, and how
 
@@ -88,6 +88,8 @@ These were blocked by the audit's rules (no graded submissions, no messages sent
 
 The hint and feedback design here is therefore based on the learning research, not on NCLab. If you approve advancing one level in Computational Thinking 1 and sending one tutor question, these can be checked and this section updated.
 
-## 6. A caution about the premise
+## 6. What your own NCLab record does and does not show
 
-The build brief describes NCLab's method as proven and competency-based. The audit does not support "competency-based": NCLab gates on completion. And the most direct evidence available, your own record, is two finished courses that did not produce lasting skill. This app keeps NCLab's structure and environment, which are good, and replaces its progression and assessment rules, which are the part that failed you. Whether this version works is not proven either; `IMPLEMENTATION_STATUS.md` says how to tell.
+An earlier version of this section said your two completed NCLab courses were evidence that NCLab's progression rules had failed you. That was wrong. You took those courses about five years ago and have not used Python since your first job. Five years without use explains the forgetting by itself, whatever the teaching was like. Your record says nothing either way about NCLab's method.
+
+What the audit does show stands apart from that: NCLab marks a level complete regardless of score, schedules no reviews, and does not record how much help was used. This app keeps NCLab's structure and step-through environment and adds gating on unassisted solves, spaced reviews and assistance tracking. Those additions are aimed at the thing that did cost you the skill, which is disuse after learning. Whether they work is not proven; `IMPLEMENTATION_STATUS.md` says how to tell.

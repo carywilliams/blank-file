@@ -4,13 +4,16 @@ The rules the app enforces. This replaces the research-phase draft of the same n
 
 ## The problem being solved
 
-You finished two Python courses at an 86% average and could not write Python afterwards. Three causes, in order of weight:
+You finished two Python courses about five years ago, at an 86% average, and have not used Python since your first job. The skill is gone because it was not used, which is what happens to any skill. That is not a verdict on how it was taught.
 
-1. Nothing was retrieved after a delay, so it was forgotten.
-2. Tasks told you the variable names and steps, so you practised following, not composing.
-3. Help was free and uncounted, so "solved" and "can do it alone" were never separated.
+So the first job of the method is to keep what you learn in use:
 
-The method addresses each one directly.
+1. Retrieval after a delay, on a schedule, with problems you have not seen. This is the direct answer to disuse.
+
+Two further rules guard against a different risk, which matters more now that AI help is everywhere:
+
+2. Support is withdrawn within each level, ending at an empty editor, so you practise composing and not only following.
+3. Help is counted, and assisted solves are not evidence, so "solved" and "can do it alone" stay separate.
 
 ## One competency at a time
 
