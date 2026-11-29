@@ -156,3 +156,20 @@ Run everything with `./tests/run_all.sh`.
 - **The tutor function.** Written, not deployed, not run.
 - **The live site.** Nothing has been deployed yet; see the deployment status at the top of `OPERATIONS.md` once it is.
 - Safari and Firefox.
+
+## Deployment (28 Nov 2026)
+
+Live at https://carywilliams.github.io/blank-file/ from the public repository `carywilliams/blank-file`, published by GitHub Actions on every push to `main`.
+
+**Verified on the live site, in Chrome on Windows**
+- The five subjects load from the curriculum manifest.
+- Python 3.12.1 starts in a worker in about 5 seconds.
+- DuckDB 1.29.0 starts and runs queries. This closes the largest open item above: SQL had only been tested against SQLite.
+- The built-in deep self-test graded all 201 Python and all 30 SQL reference solutions correctly, SQL on both the shown and the hidden rows.
+- With real DuckDB: a query fitted to the visible rows fails on the hidden rows; a wrongly ordered result fails; aliases and a differently written correct query pass; a query error shows DuckDB's message; a `DROP` statement is refused.
+
+**Still not verified**
+- No database is configured, at your choice, so sign-in and sync have only been tested against the local imitation. Progress on the live site is saved per browser.
+- The tutor function is not deployed.
+- Cloudflare Pages is not set up.
+- Phones, tablets, Safari and Firefox: nobody has opened the live site on them yet.
