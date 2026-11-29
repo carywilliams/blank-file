@@ -1,0 +1,12 @@
+{
+  "name": "blank-file",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Competency-based trainer for programming, SQL and mathematics. Static site, no build step for the app.",
+  "scripts": {
+    "build": "python3 -I content/build.py",
+    "serve": "python3 -I tests/server.py 8765",
+    "test": "sh tests/run_all.sh",
+    "test:quick": "python3 -I content/build.py && node tests/engine.test.js && node tests/mathcheck.test.js"
+  }
+}

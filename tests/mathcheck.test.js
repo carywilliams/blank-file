@@ -1,0 +1,47 @@
+/* Grader for typed maths answers. */
+const M = require("../public/js/mathcheck.js");
+let n = 0, bad = 0;
+function ok(name, cond) { n++; if (!cond) { bad++; console.log("FAIL " + name); } }
+const num = (ans, input, extra) => M.checkPart(Object.assign({ type: "number", answer: ans }, extra || {}), input);
+ok("fraction equals decimal", num("3/4", "0.75").ok);
+ok("unreduced fraction", num("3/4", "6/8").ok);
+ok("unicode minus", num("-2", "−2").ok);
+ok("wrong number", !num("3/4", "0.7").ok);
+ok("sign note", num("5", "-5").note === "Check the sign.");
+ok("pi multiple", num("2pi/3", "2π/3").ok && num("2pi/3", "2.0943951").ok);
+ok("sqrt form", num("sqrt(2)/2", "1/sqrt(2)").ok && num("sqrt(2)/2", "√2/2").ok === false);  // needs brackets
+ok("sqrt needs brackets message", /brackets/.test(num("sqrt(2)/2", "sqrt2/2").error));
+ok("exact rejects decimal", !!num("1/3", "0.333", { exact: true }).error && num("1/3", "2/6", { exact: true }).ok);
+ok("tolerance for rounding", num("12.35", "12.3", { tol: 0.06 }).ok && !num("12.35", "12.5", { tol: 0.06 }).ok);
+ok("dollar and percent signs ignored", num("1250", "$1250").ok && num("12.5", "12.5%").ok);
+ok("thousands separator refused", !!num("1250", "1,250").error);
+ok("percent scale note", /scale/.test(num("12.5", "0.125", { pct: true }).note));
+ok("mixed number refused", !!num("7/2", "3 1/2").error);
+ok("empty", !!num("1", "  ").error);
+ok("garbage", !!num("1", "abc").error);
+ok("power and implicit multiplication", M.value("2(3)^2") === 18 && M.value("-3^2") === -9 && M.value("2^-1") === 0.5);
+ok("e constant and ln", Math.abs(M.value("ln(e^2)") - 2) < 1e-12);
+const set = (ans, input) => M.checkPart({ type: "set", answer: ans }, input);
+ok("set any order", set(["-2", "3"], "3, -2").ok && set(["-2", "3"], "x = -2 and x = 3").ok);
+ok("set wrong count", !set(["-2", "3"], "3").ok && /2 values/.test(set(["-2", "3"], "3").note));
+ok("set none", set([], "none").ok && !set(["1"], "none").ok);
+ok("set fractions", set(["1/2", "-3"], "-3, 0.5").ok);
+const ex = (ans, input, extra) => M.checkPart(Object.assign({ type: "expr", answer: ans, vars: ["x"] }, extra || {}), input);
+ok("equivalent expressions", ex("x^2 - x - 6", "(x-3)(x+2)").ok && ex("2x + 6", "2(x+3)").ok && ex("2x+6", "y = 2x + 6").ok);
+ok("different expression", !ex("x^2 - x - 6", "x^2 + x - 6").ok);
+ok("f(x)= prefix", ex("3x^2", "f(x) = 3x^2").ok);
+ok("trig identity", ex("1", "sin(x)^2 + cos(x)^2").ok);
+ok("domain gaps tolerated", ex("sqrt(x)", "x^(1/2)").ok && ex("1/x", "x^-1").ok);
+ok("unknown letter", !!ex("2x", "2y").error);
+ok("two variables", M.checkPart({ type: "expr", answer: "2x + 3y", vars: ["x", "y"] }, "3y + 2x").ok);
+ok("forbid form", !!ex("x + 2", "(x^2-4)/(x-2)", { forbid: "/" }).error);
+const iq = (ans, input) => M.checkPart({ type: "ineq", answer: ans }, input);
+ok("inequality", iq("x > 3", "x>3").ok && iq("x > 3", "3 < x").ok && iq("x <= -1/2", "x ≤ -0.5").ok);
+ok("inequality direction note", /direction/.test(iq("x > 3", "x < 3").note) && /direction/.test(iq("x > 3", "x >= 3").note));
+ok("inequality wrong", !iq("x > 3", "x > 4").ok);
+ok("text", M.checkPart({ type: "text", answer: "II", accept: ["2", "second"] }, " ii ").ok);
+const g = M.grade({ parts: [{ type: "number", answer: "2" }, { type: "number", answer: "5" }] }, ["2", "x+"]);
+ok("grade reports unreadable", g.unreadable && !g.passed && g.parts[0].ok);
+ok("pretty", M.pretty("x^2 - 3x <= sqrt(2)*pi") === "x<sup>2</sup> − 3x ≤ √(2)·π" && M.pretty("a_n = 2^(n-1)") === "a<sub>n</sub> = 2<sup>n−1</sup>");
+console.log(bad ? bad + " of " + n + " FAILED" : "mathcheck: " + n + " checks passed");
+process.exit(bad ? 1 : 0);

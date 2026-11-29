@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "courses": [
+  {
+   "id": "pre-calc",
+   "file": "pre-calc.json",
+   "title": "Precalculus and admission prep"
+  },
+  {
+   "id": "py-fund",
+   "file": "py-fund.json",
+   "title": "Python fundamentals"
+  },
+  {
+   "id": "py-oop",
+   "file": "py-oop.json",
+   "title": "Object-oriented programming in Python"
+  },
+  {
+   "id": "ai-intro",
+   "file": "ai-intro.json",
+   "title": "Introduction to AI engineering"
+  },
+  {
+   "id": "sql-found",
+   "file": "sql-found.json",
+   "title": "SQL foundations"
+  }
+ ],
+ "degree": "wgu-bsaie.json"
+}

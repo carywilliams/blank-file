@@ -1,0 +1,10 @@
+{
+  "name": "Blank File Trainer",
+  "short_name": "Blank File",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef1f0",
+  "theme_color": "#0b6b63",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
